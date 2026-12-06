@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayourqui Interiors — Where Architecture Meets Art</title>
+<meta name="description" content="Mayourqui Interiors — Türkiye ve uluslararası ölçekte iç mimarlık ve tasarım stüdyosu.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Work+Sans:wght@300;400;500;600&family=Allura&family=Mrs+Saint+Delafield&display=swap');
+  :root{ --nav-h:84px; --linen:#F2ECE1; --linen-deep:#E7DECD; --ink:#24211D; --ink-soft:#4A443B; --taupe:#6B6255; --clay:#9C6B4E; --clay-deep:#7E533A; --hairline:#D9D0BD; --gold:#D9B890; --max:1160px; --gutter:max(48px, calc((100vw - var(--max))/2 + 48px)); }
+  @media (max-width:640px){ :root{ --nav-h:64px; --gutter:24px; } }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; scroll-padding-top:var(--nav-h); }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } *{ transition-duration:0.001ms !important; animation-duration:0.001ms !important; } }
+  body{ margin:0; background:var(--linen); color:var(--ink); font-family:'Work Sans',sans-serif; font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,.serif{ font-family:'Newsreader',serif; font-weight:500; margin:0; }
+  a{ color:inherit; text-decoration:none; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--clay-deep); outline-offset:3px; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 48px; }
+  @media (max-width:640px){ .wrap{ padding:0 24px; } }
+  [hidden]{ display:none !important; }
+
+  /* NAV */
+  header.nav{ background:var(--linen); border-bottom:1px solid var(--hairline); position:fixed; top:0; left:0; right:0; z-index:60; display:flex; align-items:center; justify-content:space-between; height:var(--nav-h); padding:0 48px; gap:24px; }
+  @media (max-width:640px){ header.nav{ padding:0 24px; } }
+  .wordmark{ display:flex; align-items:center; }
+  .wordmark img{ height:44px; width:auto; display:block; }
+  @media (max-width:640px){ .wordmark img{ height:34px; } }
+  .nav-right{ display:flex; align-items:center; gap:28px; }
+  nav.links{ display:flex; gap:36px; font-size:0.9rem; color:var(--ink-soft); }
+  nav.links a{ opacity:0.9; transition:opacity .2s, color .2s; }
+  nav.links a:hover, nav.links a.current{ opacity:1; color:var(--clay); }
+  .lang-switch{ display:flex; align-items:center; gap:6px; font-size:0.82rem; color:var(--ink-soft); border:1px solid var(--hairline); border-radius:20px; padding:4px 5px; }
+  .lang-switch button{ background:none; border:none; color:inherit; cursor:pointer; font-family:inherit; padding:4px 10px; border-radius:16px; font-size:0.82rem; letter-spacing:.03em; }
+  .lang-switch button.active{ background:var(--ink); color:var(--linen); }
+  .nav-toggle{ display:none; background:none; border:1px solid currentColor; color:inherit; border-radius:1px; width:38px; height:32px; cursor:pointer; }
+  .nav-toggle span{ display:block; width:16px; height:1px; background:currentColor; margin:4px auto; }
+  @media (max-width:760px){
+    nav.links{ display:none; position:fixed; inset:0; background:var(--ink); flex-direction:column; align-items:flex-start; justify-content:center; gap:0; padding:0 40px; }
+    nav.links.open{ display:flex; }
+    nav.links a{ color:var(--linen); padding:18px 0; font-size:1.4rem; font-family:'Newsreader',serif; border-bottom:1px solid rgba(242,236,225,.15); width:100%; }
+    .nav-toggle{ display:block; position:relative; z-index:70; }
+  }
+
+  /* HOME: projects first */
+  .projects-section{ padding:calc(var(--nav-h) + 44px) 0 64px; color:var(--linen);
+    background: radial-gradient(900px 420px at 12% 0%, rgba(190,146,102,.38), transparent 62%), radial-gradient(800px 460px at 100% 100%, rgba(156,107,78,.30), transparent 60%), linear-gradient(160deg,#2A211B 0%,#3B2C22 55%,#241C17 100%);
+    border-bottom:1px solid rgba(201,160,110,.45); }
+  .p-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:0 var(--gutter); margin-bottom:32px; }
+  .eyebrow{ font-size:.85rem; color:var(--gold); letter-spacing:.04em; margin:0 0 12px; }
+  .p-title{ font-style:italic; font-weight:400; font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.12; }
+  .p-sub{ margin:10px 0 0; color:#D8CBB5; font-size:1rem; }
+  .signature{ font-family:'Mrs Saint Delafield','Allura','Brush Script MT',cursive; font-size:clamp(2.2rem,3.8vw,3.2rem); line-height:1; color:var(--gold); margin:16px 0 0; transform:rotate(-3deg); transform-origin:left center; display:inline-block; }
+  .arrows{ display:flex; gap:10px; flex-shrink:0; }
+  .arrow{ width:46px; height:46px; border-radius:50%; background:none; border:1px solid rgba(217,184,144,.55); color:var(--gold); font-size:1.4rem; line-height:1; cursor:pointer; transition:background .2s,color .2s; }
+  .arrow:hover{ background:var(--gold); color:#2A211B; }
+  @media (max-width:640px){ .arrows{ display:none; } .p-head{ margin-bottom:24px; } .projects-section{ padding-bottom:44px; } }
+
+  .rail{ display:flex; gap:28px; overflow-x:auto; padding:0 var(--gutter) 6px; scroll-snap-type:x proximity; scroll-padding-left:var(--gutter); -webkit-overflow-scrolling:touch; scrollbar-width:none; cursor:grab; overscroll-behavior-x:contain; }
+  .rail::-webkit-scrollbar{ display:none; }
+  .rail.dragging{ cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto; user-select:none; }
+  .rail::after{ content:''; flex:0 0 1px; }
+  .proj{ flex:0 0 340px; scroll-snap-align:start; cursor:pointer; user-select:none; }
+  @media (max-width:640px){ .rail{ gap:16px; } .proj{ flex-basis:78vw; } }
+  .proj-frame{ aspect-ratio:4/5; overflow:hidden; background:#4A3626; box-shadow:0 18px 40px rgba(0,0,0,.35); }
+  .proj-frame img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease; -webkit-user-drag:none; pointer-events:none; }
+  .proj:hover .proj-frame img{ transform:scale(1.03); }
+  .proj h3{ font-size:1.15rem; margin:16px 0 2px; color:var(--linen); }
+  .proj-meta{ margin:0; color:#C5B79F; font-size:.9rem; }
+  .hint{ padding:22px var(--gutter) 0; color:#B8A98F; font-size:.8rem; letter-spacing:.06em; }
+
+  /* SERVICES */
+  section.block{ padding:110px 0; }
+  @media (max-width:760px){ section.block{ padding:72px 0; } }
+  .section-head{ margin-bottom:56px; max-width:52ch; }
+  .section-head .about-eyebrow, .about-eyebrow{ font-size:.85rem; color:var(--clay-deep); letter-spacing:.04em; margin:0 0 20px; }
+  .section-head h2{ font-size:clamp(1.9rem,3.2vw,2.6rem); }
+  .service-row{ display:grid; grid-template-columns:110px 1fr; gap:36px; padding:38px 0; border-top:1px solid var(--hairline); align-items:baseline; }
+  .service-row:last-child{ border-bottom:1px solid var(--hairline); }
+  @media (max-width:640px){ .service-row{ grid-template-columns:60px 1fr; gap:20px; } }
+  .service-num{ font-family:'Newsreader',serif; font-style:italic; font-size:clamp(1.6rem,2.6vw,2.2rem); color:var(--clay); }
+  .service-title{ font-size:1.25rem; margin-bottom:10px; }
+  .service-desc{ color:var(--ink-soft); max-width:62ch; margin:0; }
+
+  /* ABOUT VIEW */
+  #viewAbout{ padding-top:var(--nav-h); }
+  .a-top{ padding-top:56px; padding-bottom:8px; }
+  .back{ display:inline-block; font-size:.85rem; color:var(--clay-deep); margin-bottom:34px; cursor:pointer; }
+  .back:hover{ color:var(--clay); }
+  .founder{ display:grid; grid-template-columns:170px 1fr; gap:36px; align-items:center; }
+  @media (max-width:640px){ .founder{ grid-template-columns:104px 1fr; gap:18px; align-items:start; } }
+  .founder-photo{ aspect-ratio:3/4; overflow:hidden; background:var(--linen-deep); }
+  .founder-photo img{ width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block; }
+  .about-name{ font-size:clamp(1.7rem,3.6vw,2.8rem); line-height:1.1; letter-spacing:-.01em; }
+  .about-script{ font-family:'Allura','Brush Script MT',cursive; font-size:clamp(1.6rem,2.6vw,2.2rem); line-height:1.1; color:var(--clay); margin:10px 0 0; }
+  .about-role{ color:var(--taupe); font-size:.92rem; letter-spacing:.03em; margin:10px 0 0; padding-top:12px; border-top:1px solid var(--hairline); display:inline-block; }
+  .a-story{ display:grid; margin-top:48px; padding-top:44px; border-top:1px solid var(--hairline); }
+  @media (max-width:760px){ .a-story{ grid-template-columns:1fr; gap:18px; margin-top:40px; padding-top:32px; } }
+  .a-label{ font-size:.85rem; color:var(--clay-deep); letter-spacing:.04em; margin:0; }
+  .a-bio{ max-width:720px; }
+  .a-bio p.lead:first-child{ font-family:'Newsreader',serif; font-size:clamp(1.25rem,2vw,1.55rem); line-height:1.5; color:var(--ink); }
+  .pillars{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:64px; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); }
+  @media (max-width:760px){ .pillars{ grid-template-columns:1fr 1fr; } }
+  .pillar{ padding:28px 22px 28px 0; }
+  .pillar + .pillar{ border-left:1px solid var(--hairline); padding-left:22px; }
+  @media (max-width:760px){ .pillar:nth-child(3){ border-left:none; padding-left:0; } .pillar:nth-child(n+3){ border-top:1px solid var(--hairline); } }
+  .pillar .n{ font-family:'Newsreader',serif; font-style:italic; color:var(--clay); font-size:1.3rem; }
+  .pillar .t{ font-family:'Newsreader',serif; font-size:1.15rem; margin-top:6px; }
+  .a-quote{ font-family:'Newsreader',serif; font-style:italic; font-weight:400; font-size:clamp(1.5rem,3vw,2.3rem); line-height:1.3; max-width:22ch; margin:0 0 40px; color:var(--clay-deep); }
+  .a-bio p.lead, .a-studio p.lead{ font-size:1.05rem; color:var(--ink-soft); margin:0; }
+  .a-bio p.lead + p.lead, .a-studio p.lead + p.lead{ margin-top:20px; }
+  .a-studio{ background:var(--linen-deep); border-top:1px solid var(--hairline); margin-top:72px; padding:84px 0; }
+  .a-studio .studio-img{ max-width:640px; aspect-ratio:16/10; overflow:hidden; margin:0 0 44px; }
+  .a-studio .studio-img img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .a-studio h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:26px; }
+  .a-studio .copy{ max-width:720px; }
+
+  /* CONTACT */
+  .contact{ background:var(--ink); color:var(--linen); }
+  .contact .wrap{ display:flex; flex-direction:column; align-items:flex-start; gap:40px; padding:120px 48px; }
+  @media (max-width:640px){ .contact .wrap{ padding:80px 24px; } }
+  .contact blockquote{ font-family:'Newsreader',serif; font-style:italic; font-weight:400; font-size:clamp(1.8rem,4vw,3rem); max-width:16ch; line-height:1.25; margin:0; }
+  .contact-info{ display:flex; flex-direction:column; gap:12px; font-size:1.02rem; }
+  .contact-info a:hover{ color:var(--clay); }
+  .contact-info .muted{ color:#B7AF9E; }
+  footer{ background:var(--ink); color:#8B8272; padding:26px 0; border-top:1px solid rgba(242,236,225,.12); }
+  footer .wrap{ display:flex; align-items:center; gap:14px; font-size:.82rem; }
+  .footer-brand{ display:flex; align-items:center; gap:10px; }
+  .footer-brand img{ height:22px; width:auto; filter:brightness(0) invert(1); opacity:.85; }
+
+  /* LIGHTBOX */
+  .lightbox{ position:fixed; inset:0; z-index:100; background:rgba(15,13,10,.94); display:none; align-items:center; justify-content:center; flex-direction:column; padding:24px; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:min(1100px,92vw); max-height:78vh; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  .lightbox-caption{ color:var(--linen); margin-top:18px; font-size:.95rem; text-align:center; }
+  .lightbox-caption .count{ color:#B7AF9E; margin-left:8px; }
+  .lightbox-close{ position:absolute; top:24px; right:28px; background:none; border:none; color:var(--linen); font-size:1.8rem; cursor:pointer; line-height:1; padding:6px; }
+  .lightbox-nav{ position:absolute; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--linen); font-size:2.2rem; cursor:pointer; padding:10px 16px; opacity:.8; }
+  .lightbox-nav:hover{ opacity:1; }
+  .lightbox-prev{ left:8px; } .lightbox-next{ right:8px; }
+  @media (max-width:640px){ .lightbox-nav{ font-size:1.6rem; padding:8px 10px; } .lightbox-close{ top:14px; right:16px; } }
+</style>
+</head>
+<body>
+
+<header class="nav" id="siteNav">
+  <a class="wordmark" href="#projects" data-route aria-label="Mayourqui Interiors"><img src="images/logo.png" alt="Mayourqui Interiors"></a>
+  <div class="nav-right">
+    <nav class="links" id="navLinks">
+      <a href="#projects" data-route data-tr="Projeler" data-en="Projects">Projeler</a>
+      <a href="#services" data-route data-tr="Hizmetler" data-en="Services">Hizmetler</a>
+      <a href="#about" data-route data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+      <a href="#contact" data-route data-tr="İletişim" data-en="Contact">İletişim</a>
+    </nav>
+    <div class="lang-switch">
+      <button type="button" id="btnTR" class="active" onclick="setLang('tr')">TR</button>
+      <button type="button" id="btnEN" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="viewHome">
+  <section class="projects-section" id="projects">
+    <div class="p-head">
+      <div>
+        <p class="eyebrow" data-tr="Seçilmiş Projeler" data-en="Selected Projects">Seçilmiş Projeler</p>
+        <h1 class="serif p-title">Where Architecture Meets Art.</h1>
+        <p class="p-sub" data-tr="Türkiye ve uluslararası ölçekte seçilmiş projeler." data-en="Selected projects, in Türkiye and internationally.">Türkiye ve uluslararası ölçekte seçilmiş projeler.</p>
+        <p class="signature" aria-label="by Ferdaous Esen">by Ferdaous Esen</p>
+      </div>
+      <div class="arrows">
+        <button class="arrow" type="button" id="railPrev" aria-label="Önceki">&#8592;</button>
+        <button class="arrow" type="button" id="railNext" aria-label="Sonraki">&#8594;</button>
+      </div>
+    </div>
+    <div class="rail" id="rail">
+      <article class="proj" data-gallery="maison-arabella" role="button" tabindex="0">
+        <div class="proj-frame"><img src="maison-arabella/01.jpg" alt="Maison Arabella" draggable="false"></div>
+        <h3 class="serif">Maison Arabella</h3>
+        <p class="proj-meta" data-tr="Ticari — Güzellik & Gelin Salonu" data-en="Commercial — Beauty & Bridal Salon">Ticari — Güzellik & Gelin Salonu</p>
+      </article>
+      <article class="proj" data-gallery="cankaya-evi" role="button" tabindex="0">
+        <div class="proj-frame"><img src="images/projects/cankaya-evi/01.jpg" alt="Çankaya Evi — Ankara, Türkiye" draggable="false"></div>
+        <h3 class="serif">Çankaya Evi</h3>
+        <p class="proj-meta" data-tr="Konut — Ankara, Türkiye" data-en="Residential — Ankara, Türkiye">Konut — Ankara, Türkiye</p>
+      </article>
+      <article class="proj" data-gallery="diyarbakir-villa" role="button" tabindex="0">
+        <div class="proj-frame"><img src="images/projects/diyarbakir-villa/09.jpg" alt="Diyarbakır Villa Projesi" draggable="false"></div>
+        <h3 class="serif" data-tr="Diyarbakır Villa Projesi" data-en="Diyarbakır Villa Project">Diyarbakır Villa Projesi</h3>
+        <p class="proj-meta" data-tr="Villa — Diyarbakır, Türkiye" data-en="Villa — Diyarbakır, Türkiye">Villa — Diyarbakır, Türkiye</p>
+      </article>
+      <article class="proj" data-gallery="stone-house" role="button" tabindex="0">
+        <div class="proj-frame"><img src="images/projects/stone-house/03.jpg" alt="Stone House Hotel — Ürgüp, Üçhisar" draggable="false"></div>
+        <h3 class="serif">Stone House Hotel</h3>
+        <p class="proj-meta" data-tr="Butik Otel — Üçhisar, Kapadokya" data-en="Boutique Hotel — Üçhisar, Cappadocia">Butik Otel — Üçhisar, Kapadokya</p>
+      </article>
+      <article class="proj" data-gallery="moroccan-spa" role="button" tabindex="0">
+        <div class="proj-frame"><img src="images/projects/moroccan-spa/06.png" alt="Moroccan Spa — Tangier, Morocco" draggable="false"></div>
+        <h3 class="serif">Moroccan Spa</h3>
+        <p class="proj-meta" data-tr="Ticari — Tanjer, Fas" data-en="Commercial — Tangier, Morocco">Ticari — Tanjer, Fas</p>
+      </article>
+    </div>
+    <p class="hint" data-tr="Projeleri görmek için sürükleyin &nbsp;·&nbsp; açmak için dokunun" data-en="Drag to browse &nbsp;·&nbsp; click a project to open">Projeleri görmek için sürükleyin &nbsp;·&nbsp; açmak için dokunun</p>
+  </section>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="about-eyebrow" data-tr="Hizmetler" data-en="Services">Hizmetler</p>
+        <h2 data-tr="Konseptten uygulamaya, bütüncül bir yaklaşım." data-en="A holistic practice, from concept to completion.">Konseptten uygulamaya, bütüncül bir yaklaşım.</h2>
+      </div>
+    <div class="service-row">
+      <div class="service-num">01</div>
+      <div>
+        <div class="service-title serif">Interior Architecture &amp; Design</div>
+        <p class="service-desc" data-tr="Konut, villa, hospitality ve ticari mekânlar için özgün ve bütüncül iç mekân tasarımı." data-en="Original, holistic interior design for residences, villas, hospitality, and commercial spaces.">Konut, villa, hospitality ve ticari mekânlar için özgün ve bütüncül iç mekân tasarımı.</p>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-num">02</div>
+      <div>
+        <div class="service-title serif">Concept &amp; Creative Direction</div>
+        <p class="service-desc" data-tr="Projenin konseptinden renk, malzeme, mobilya ve aydınlatma diline kadar bütünsel yaratıcı yönünün oluşturulması." data-en="Shaping the full creative direction of a project — from concept to color, material, furniture, and lighting language.">Projenin konseptinden renk, malzeme, mobilya ve aydınlatma diline kadar bütünsel yaratıcı yönünün oluşturulması.</p>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-num">03</div>
+      <div>
+        <div class="service-title serif">Architectural &amp; Spatial Design</div>
+        <p class="service-desc" data-tr="Mekânsal planlama, fonksiyon çözümleri ve mimari tasarım geliştirme." data-en="Spatial planning, functional solutions, and architectural design development.">Mekânsal planlama, fonksiyon çözümleri ve mimari tasarım geliştirme.</p>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-num">04</div>
+      <div>
+        <div class="service-title serif">3D Visualization</div>
+        <p class="service-desc" data-tr="Tasarlanan mekânların uygulama öncesinde yüksek kaliteli ve gerçekçi görsellerle deneyimlenmesi." data-en="Experiencing designed spaces through high-quality, realistic visuals before implementation.">Tasarlanan mekânların uygulama öncesinde yüksek kaliteli ve gerçekçi görsellerle deneyimlenmesi.</p>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-num">05</div>
+      <div>
+        <div class="service-title serif">FF&amp;E &amp; Styling</div>
+        <p class="service-desc" data-tr="Mobilya, aydınlatma, sanat, tekstil ve aksesuar seçimleriyle mekânın son tasarım katmanlarının oluşturulması." data-en="Shaping the final design layers of a space through furniture, lighting, art, textiles, and accessories.">Mobilya, aydınlatma, sanat, tekstil ve aksesuar seçimleriyle mekânın son tasarım katmanlarının oluşturulması.</p>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-num">06</div>
+      <div>
+        <div class="service-title serif">Project Coordination &amp; Implementation</div>
+        <p class="service-desc" data-tr="Tasarımın sahada doğru şekilde hayata geçirilmesi için uygulama koordinasyonu ve tasarım takibi." data-en="On-site implementation coordination and design oversight to ensure the design is executed correctly.">Tasarımın sahada doğru şekilde hayata geçirilmesi için uygulama koordinasyonu ve tasarım takibi.</p>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-num">07</div>
+      <div>
+        <div class="service-title serif">International Design Services</div>
+        <p class="service-desc" data-tr="Türkiye ve uluslararası projeler için uzaktan veya yerinde tasarım hizmetleri." data-en="Remote or on-site design services for projects in Türkiye and internationally.">Türkiye ve uluslararası projeler için uzaktan veya yerinde tasarım hizmetleri.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<main id="viewAbout" hidden>
+  <div class="wrap a-top">
+    <a class="back" href="#projects" data-route data-tr="&larr; Projeler" data-en="&larr; Projects">&larr; Projeler</a>
+    <div class="founder">
+      <div class="founder-photo"><img src="images/ferdaous-esen.png" alt="Ferdaous Oulad Tohami Esen"></div>
+      <div>
+        <h1 class="serif about-name">Ferdaous Oulad Tohami Esen</h1>
+        <p class="about-script" data-tr="Kurucu &amp; Yaratıcı Direktör" data-en="Founder &amp; Creative Director">Kurucu &amp; Yaratıcı Direktör</p>
+        <p class="about-role" data-tr="İnşaat Mühendisi &amp; İç Mimar" data-en="Civil Engineer &amp; Interior Designer">İnşaat Mühendisi &amp; İç Mimar</p>
+      </div>
+    </div>
+    <div class="a-story"><div class="a-bio"><p class="lead"
+         data-tr="Ferdaous Oulad Tohami Esen, inşaat mühendisliği geçmişini iç mimarlık pratiğine taşıyan Mayourqui Interiors'ın Kurucusu ve Yaratıcı Direktörü'dür. Yaklaşımı, teknik bilgiyi güçlü bir tasarım duyarlılığıyla birleştirir; mimari bütünlük, malzeme, oran ve detaya özel bir önem verir."
+         data-en="Ferdaous Oulad Tohami Esen is the Founder and Creative Director of Mayourqui Interiors, bringing a background in civil engineering to her practice in interior design. Her approach combines technical understanding with a strong design sensibility, with particular attention to architectural coherence, materiality, proportion and detail.">Ferdaous Oulad Tohami Esen, inşaat mühendisliği geçmişini iç mimarlık pratiğine taşıyan Mayourqui Interiors'ın Kurucusu ve Yaratıcı Direktörü'dür. Yaklaşımı, teknik bilgiyi güçlü bir tasarım duyarlılığıyla birleştirir; mimari bütünlük, malzeme, oran ve detaya özel bir önem verir.</p><p class="lead"
+         data-tr="Konut, hospitality ve seçkin ticari projeler üzerinde çalışan Esen, her projeye kendi bağlamı ve kullanım biçimi üzerinden yaklaşarak, kendine özgü bir kimliği ve kalıcı bir niteliği olan iç mekânlar geliştirir. Çalışmalarında tasarım sürecini bir bütün olarak ele alır; konsept ve mekânsal planlamadan malzeme, mobilya ve uygulama koordinasyonuna kadar."
+         data-en="Working across residential, hospitality and selected commercial projects, Esen approaches each commission through its individual context and way of use, developing interiors with a distinct identity and a lasting quality. Her work considers the design process as a whole, from concept and spatial planning to materials, furniture and implementation coordination.">Konut, hospitality ve seçkin ticari projeler üzerinde çalışan Esen, her projeye kendi bağlamı ve kullanım biçimi üzerinden yaklaşarak, kendine özgü bir kimliği ve kalıcı bir niteliği olan iç mekânlar geliştirir. Çalışmalarında tasarım sürecini bir bütün olarak ele alır; konsept ve mekânsal planlamadan malzeme, mobilya ve uygulama koordinasyonuna kadar.</p><p class="lead"
+         data-tr="Mayourqui Interiors aracılığıyla Türkiye ve uluslararası ölçekte projeler geliştirmeye devam ediyor; farklı bağlamlarda mimari ile iç mekân arasındaki ilişkiyi keşfediyor."
+         data-en="Through Mayourqui Interiors, she continues to develop projects in Türkiye and internationally, exploring the relationship between architecture and interior space across different contexts.">Mayourqui Interiors aracılığıyla Türkiye ve uluslararası ölçekte projeler geliştirmeye devam ediyor; farklı bağlamlarda mimari ile iç mekân arasındaki ilişkiyi keşfediyor.</p></div></div>
+  </div>
+  <section class="a-studio" id="studio">
+    <div class="wrap">
+      <p class="a-quote" data-tr="Zamansız, karakterli ve bulunduğu yere ait mekânlar." data-en="Spaces that feel timeless, characterful, and truly belonging to their place.">Zamansız, karakterli ve bulunduğu yere ait mekânlar.</p>
+      <div class="studio-img"><img src="images/studio-interior.jpg" alt="Mayourqui Interiors"></div>
+      <p class="about-eyebrow" data-tr="Stüdyo" data-en="Studio">Stüdyo</p>
+      <h2 class="serif">Mayourqui Interiors</h2>
+      <div class="copy"><p class="lead"
+         data-tr="Mayourqui Interiors, Ferdaous Esen tarafından kurulan, mimari düşünce ile iç mekân tasarımını bir araya getiren bağımsız bir tasarım stüdyosudur. İnşaat mühendisliği altyapısını güçlü ve özgün bir tasarım yaklaşımıyla birleştiren stüdyo; zamansız, karakterli ve bulunduğu yere ait hissettiren mekânlar yaratmaya odaklanır."
+         data-en="Mayourqui Interiors is an independent design studio founded by Ferdaous Esen, bringing together architectural thinking and interior design. Combining a strong foundation in civil engineering with a distinctive design approach, the studio focuses on creating spaces that feel timeless, characterful, and truly belonging to their place.">Mayourqui Interiors, Ferdaous Esen tarafından kurulan, mimari düşünce ile iç mekân tasarımını bir araya getiren bağımsız bir tasarım stüdyosudur. İnşaat mühendisliği altyapısını güçlü ve özgün bir tasarım yaklaşımıyla birleştiren stüdyo; zamansız, karakterli ve bulunduğu yere ait hissettiren mekânlar yaratmaya odaklanır.</p><p class="lead"
+         data-tr="Türkiye ve uluslararası ölçekte konut, villa, butik hospitality ve seçkin ticari mekân projeleri üzerinde çalışan Mayourqui Interiors; konsept geliştirmeden malzeme seçimine, görselleştirmeden uygulama koordinasyonuna kadar projeleri bütüncül bir yaklaşımla ele alır. Her proje, müşterinin yaşam biçimi, mekânın mimarisi ve kendine özgü atmosferinden yola çıkarak geliştirilir."
+         data-en="Working on residential, villa, boutique hospitality, and select commercial projects across Türkiye and internationally, Mayourqui Interiors approaches every project holistically — from concept development to material selection, and from visualization to implementation coordination. Each project is developed around the client's way of living, the architecture of the space, and its own distinct atmosphere.">Türkiye ve uluslararası ölçekte konut, villa, butik hospitality ve seçkin ticari mekân projeleri üzerinde çalışan Mayourqui Interiors; konsept geliştirmeden malzeme seçimine, görselleştirmeden uygulama koordinasyonuna kadar projeleri bütüncül bir yaklaşımla ele alır. Her proje, müşterinin yaşam biçimi, mekânın mimarisi ve kendine özgü atmosferinden yola çıkarak geliştirilir.</p></div>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <blockquote>Where Architecture Meets Art.</blockquote>
+    <div class="contact-info">
+      <span>Mayourqui Interiors</span>
+      <span class="muted" data-tr="Türkiye ve uluslararası ölçekte projeler için hizmet veriyoruz." data-en="Available for projects in Türkiye &amp; internationally.">Türkiye ve uluslararası ölçekte projeler için hizmet veriyoruz.</span>
+      <a href="mailto:info@mayourquiinteriors.com">info@mayourquiinteriors.com</a>
+      <a href="https://instagram.com/mayourquiinteriors" target="_blank" rel="noopener">Instagram — @mayourquiinteriors</a>
+      <span class="muted">mayourquiinteriors.com</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-brand"><img src="images/logo.png" alt="Mayourqui Interiors"><span>© 2026 Mayourqui Interiors</span></div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeGallery()" aria-label="Kapat">&times;</button>
+  <button class="lightbox-nav lightbox-prev" onclick="navGallery(-1)" aria-label="Önceki">&#8249;</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" onclick="navGallery(1)" aria-label="Sonraki">&#8250;</button>
+  <div class="lightbox-caption"><span id="lightboxTitle"></span><span class="count" id="lightboxCount"></span></div>
+</div>
+
+<script>
+  const galleries = {
+    'maison-arabella': {
+      title: 'Maison Arabella',
+      path: 'maison-arabella/',
+      files: ['01.jpg','02.jpg','03.jpg','04.jpg','05.jpg','06.jpg','07.jpg']
+    },
+    'cankaya-evi': {
+      title: 'Çankaya Evi — Ankara, Türkiye',
+      path: 'images/projects/cankaya-evi/',
+      files: ['01.jpg','02.jpg','03.jpg','04.jpg','05.jpg','06.jpg','07.jpg','08.jpg','09.jpg','10.jpg','11.jpg','12.jpg','13.jpg','14.jpg']
+    },
+    'moroccan-spa': {
+      title: 'Moroccan Spa — Tangier, Morocco',
+      path: 'images/projects/moroccan-spa/',
+      files: ['01.png','02.png','03.png','04.png','05.png','06.png','07.png','08.png','09.png','10.png','11.png','12.jpg','13.png','14.png','15.jpg']
+    },
+    'stone-house': {
+      title: 'Stone House Hotel — Ürgüp, Üçhisar, Kapadokya',
+      path: 'images/projects/stone-house/',
+      files: ['01.jpg','02.jpg','03.jpg','04.jpg','05.jpg','06.jpg','07.png']
+    },
+    'diyarbakir-villa': {
+      title: 'Diyarbakır Villa Projesi',
+      path: 'images/projects/diyarbakir-villa/',
+      files: ['01.jpg','02.jpg','03.jpg','04.jpg','05.jpg','06.jpg','07.jpg','08.jpg','09.jpg','10.jpg','11.jpg']
+    }
+  };
+  let currentGallery = null;
+  let currentIndex = 0;
+
+  function openGallery(key){
+    currentGallery = key;
+    currentIndex = 0;
+    showImage();
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeGallery(){
+    document.getElementById('lightbox').classList.remove('open');
+    currentGallery = null;
+  }
+  function navGallery(dir){
+    if(!currentGallery) return;
+    const g = galleries[currentGallery];
+    currentIndex = (currentIndex + dir + g.files.length) % g.files.length;
+    showImage();
+  }
+  function showImage(){
+    const g = galleries[currentGallery];
+    document.getElementById('lightboxImg').src = g.path + g.files[currentIndex];
+    document.getElementById('lightboxImg').alt = g.title;
+    document.getElementById('lightboxTitle').textContent = g.title;
+    document.getElementById('lightboxCount').textContent = (currentIndex + 1) + ' / ' + g.files.length;
+  }
+  document.addEventListener('keydown', (e) => {
+    if(!document.getElementById('lightbox').classList.contains('open')) return;
+    if(e.key === 'Escape') closeGallery();
+    if(e.key === 'ArrowRight') navGallery(1);
+    if(e.key === 'ArrowLeft') navGallery(-1);
+  });
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if(e.target.id === 'lightbox') closeGallery();
+  });
+
+
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-tr]').forEach(el => {
+      el.innerHTML = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-tr');
+    });
+    document.getElementById('btnTR').classList.toggle('active', lang === 'tr');
+    document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+  }
+
+  /* mobile menu */
+  const navToggle=document.getElementById('navToggle'), navLinks=document.getElementById('navLinks');
+  navToggle.addEventListener('click',()=>{ const o=navLinks.classList.toggle('open'); navToggle.setAttribute('aria-expanded',o); });
+
+  /* views: Home (projects + services) / About (opened only from the menu) */
+  const vHome=document.getElementById('viewHome'), vAbout=document.getElementById('viewAbout');
+  function route(hash, push){
+    hash = hash || '#projects';
+    const id = hash.slice(1);
+    const aboutOpen = !vAbout.hidden;
+    const toAbout = id==='about' || id==='studio';
+    const keepView = id==='contact';
+    if(push && location.hash!==hash) history.pushState(null,'',hash);
+    if(!keepView){ vAbout.hidden=!toAbout; vHome.hidden=toAbout; }
+    document.querySelectorAll('nav.links a').forEach(a=>a.classList.toggle('current', a.getAttribute('href')===(toAbout?'#about':hash)));
+    const doc=document.documentElement; doc.style.scrollBehavior='auto';
+    const target = (id==='about'||id==='projects') ? null : document.getElementById(id);
+    if(target) window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - (id==='contact'?0:parseInt(getComputedStyle(doc).getPropertyValue('--nav-h'))));
+    else window.scrollTo(0,0);
+    doc.style.scrollBehavior='';
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[data-route]'); if(!a) return;
+    e.preventDefault(); navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded',false);
+    route(a.getAttribute('href'),true);
+  });
+  window.addEventListener('popstate',()=>route(location.hash,false));
+  route(location.hash,false);
+
+  /* draggable project rail */
+  const rail=document.getElementById('rail');
+  let down=false,startX=0,startL=0,moved=0;
+  rail.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; down=true; moved=0; startX=e.clientX; startL=rail.scrollLeft; });
+  window.addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-startX; moved=Math.max(moved,Math.abs(dx)); if(moved>5) rail.classList.add('dragging'); rail.scrollLeft=startL-dx; });
+  window.addEventListener('pointerup',()=>{ if(!down) return; down=false; setTimeout(()=>rail.classList.remove('dragging'),0); });
+  rail.addEventListener('click',e=>{
+    if(moved>5){ moved=0; return; }
+    const c=e.target.closest('.proj'); if(c) openGallery(c.dataset.gallery);
+  });
+  rail.addEventListener('keydown',e=>{ if(e.key==='Enter'){ const c=e.target.closest('.proj'); if(c) openGallery(c.dataset.gallery); } });
+  const step=()=>rail.querySelector('.proj').getBoundingClientRect().width+28;
+  document.getElementById('railPrev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+  document.getElementById('railNext').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+</script>
+</body>
+</html>
